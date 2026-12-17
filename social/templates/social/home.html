@@ -1,0 +1,184 @@
+\<!DOCTYPE html>
+
+\<html lang="en"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>ConnectHub | Home\</title>
+
+```
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f2f5;
+    }
+
+    header {
+        background: #1877f2;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .welcome {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .welcome h2 {
+        color: #1877f2;
+        margin-bottom: 15px;
+    }
+
+    .welcome p {
+        color: #555;
+        font-size: 16px;
+    }
+
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        color: #777;
+    }
+</style>
+```
+
+\</head>
+
+\<body>
+
+```
+<header>
+    <h1>ConnectHub</h1>
+    <p>Connect. Share. Discover.</p>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+
+    {% if user.is_authenticated %}
+
+    <h2>Welcome, {{ user.username }}!</h2>
+    <p>Glad to see you back on ConnectHub.</p>
+
+    <a href="{% url 'profile' %}">My Profile</a>
+    <br><br>
+
+<a href="{% url 'create_post' %}">Create a Post</a>
+
+    <br><br>
+
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+    {% else %}
+
+        <h2>Welcome to ConnectHub!</h2>
+        <p>Your place to connect with friends, share posts and discover new people.</p>
+
+        <a href="{% url 'login' %}">Login</a>
+        |
+        <a href="{% url 'register' %}">Register</a>
+
+    {% endif %}
+
+</div>
+
+    <footer>
+        <p>&copy; 2026 ConnectHub. All rights reserved.</p>
+    </footer>
+
+</div>
+```
+<hr>
+
+<h2 style="text-align:center;">Recent Posts</h2>
+
+{% for post in posts %}
+
+    <div style="background:white; padding:20px; margin:20px auto; max-width:600px; border-radius:10px;">
+        <h3>{{ post.user.username }}</h3>
+        <p>Followers: {{ post.user.followers.count }}</p>
+
+{% if user.is_authenticated and user != post.user %}
+
+    <form method="POST" action="{% url 'follow_user' post.user.id %}">
+        {% csrf_token %}
+        <button type="submit">Follow / Unfollow</button>
+    </form>
+
+{% endif %}
+
+<br>
+
+<p>{{ post.content }}</p>
+
+<small>{{ post.created_at|date:"F d, Y - h:i A" }}</small>
+
+<br><br>
+
+<p>❤️ {{ post.likes.count }} Likes</p>
+
+{% if user.is_authenticated %}
+    <form method="POST" action="{% url 'like_post' post.id %}">
+        {% csrf_token %}
+        <button type="submit">Like / Unlike ❤️</button>
+    </form>
+{% endif %}
+
+<br>
+
+        <hr>
+
+<h4>Comments</h4>
+
+{% for comment in post.comments.all %}
+    <p>
+        <strong>{{ comment.user.username }}:</strong>
+        {{ comment.content }}
+    </p>
+{% empty %}
+    <p>No comments yet.</p>
+{% endfor %}
+
+{% if user.is_authenticated %}
+    <form method="POST" action="{% url 'add_comment' post.id %}">
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="content"
+            placeholder="Write a comment..."
+            required
+        >
+
+        <button type="submit">Comment</button>
+    </form>
+{% endif %}
+
+    </div>
+
+{% empty %}
+
+    <p style="text-align:center;">No posts yet. Be the first to post!</p>
+
+{% endfor %}
+\</body>
+\</html>

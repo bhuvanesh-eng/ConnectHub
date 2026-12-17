@@ -1,0 +1,21 @@
+       <p><strong>Followers:</strong> {{ profile.user.followers.count }}</p>
+
+<p><strong>Following:</strong> {{ profile.user.following.count }}</p>
+       <p><strong>Bio:</strong> {{ profile.bio|default:"No bio added yet." }}</p>
+
+        <p><strong>Joined:</strong> {{ profile.created_at|date:"F d, Y" }}</p>
+
+        <a href="{% url 'edit_profile' %}" class="back-link">
+            Edit Profile
+        </a>
+
+        <br><br>
+
+        <a href="/" class="back-link">
+            Back to Home
+        </a>
+
+    </div>
+
+</body>
+</html>
