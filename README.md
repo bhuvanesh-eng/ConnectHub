@@ -30,13 +30,13 @@ ConnectHub is a Django-based social media platform that allows users to create a
 1. Clone the repository:
 
    ```bash
-   git clone YOUR_GITHUB_REPOSITORY_URL
+   git clone https://github.com/bhuvanesh-eng/ConnectHub.git
    ```
 
 2. Navigate to the project directory:
 
    ```bash
-   cd Social-Media-Platform
+   cd ConnectHub
    ```
 
 3. Create a virtual environment:
